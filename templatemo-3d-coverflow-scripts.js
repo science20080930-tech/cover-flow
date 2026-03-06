@@ -44,32 +44,32 @@ https://templatemo.com/tm-595-3d-coverflow
         // Image data with titles and descriptions
         const imageData = [
             {
-                title: "Mountain Landscape",
-                description: "Majestic peaks covered in snow during golden hour"
+                title: "Cat Nap",
+                description: "A cozy cat enjoying a well-earned rest"
             },
             {
-                title: "Forest Path",
-                description: "A winding trail through ancient woodland"
+                title: "Window Watcher",
+                description: "A curious cat taking in the view"
             },
             {
-                title: "Lake Reflection",
-                description: "Serene waters mirroring the surrounding landscape"
+                title: "Afternoon Snooze",
+                description: "Soft paws, warm light, and total relaxation"
             },
             {
-                title: "Ocean Sunset",
-                description: "Golden hour over endless ocean waves"
+                title: "Whiskers Up Close",
+                description: "A portrait full of personality"
             },
             {
-                title: "Desert Dunes",
-                description: "Rolling sand dunes under vast blue skies"
+                title: "Garden Explorer",
+                description: "A kitten discovering the outdoors"
             },
             {
-                title: "Starry Night",
-                description: "Countless stars illuminating the dark sky"
+                title: "Blanket Burrito",
+                description: "Wrapped up and perfectly content"
             },
             {
-                title: "Waterfall",
-                description: "Cascading water through lush green forest"
+                title: "Kitchen Supervisor",
+                description: "Keeping an eye on everything from the table"
             }
         ];
 
