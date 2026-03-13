@@ -63,9 +63,9 @@
     </style>
 </head>
 <body>
-    <canvas id="particle-canvas"></canvas>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-    <div id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-6">
+    <main id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-6">
         <header class="text-center mb-16 relative">
             <h1 class="orbitron text-5xl md:text-7xl font-bold tracking-widest text-white mb-4">
                 SCIENCE <span class="text-cyan-400">CORE</span>
@@ -101,7 +101,7 @@
             <a href="physics.html" class="science-btn p-10 rounded-xl group">
                 <div class="scanline"></div>
                 <div class="mb-6 text-cyan-400 group-hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                 </div>
                 <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">物理</h2>
                 <span class="orbitron text-cyan-300 text-xs tracking-widest opacity-60">PHYSICS</span>
@@ -117,7 +117,7 @@
                 <span class="orbitron text-yellow-300 text-xs tracking-widest opacity-60">GEOSCIENCE</span>
             </a>
         </div>
-    </div>
+    </main>
 
     <script>
         const canvas = document.getElementById('particle-canvas');

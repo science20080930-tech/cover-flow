@@ -30,6 +30,14 @@
             background: rgba(255, 255, 255, 0.03);
             transition: all 0.3s ease;
             cursor: pointer;
+            width: 100%;
+            text-align: left;
+            display: block;
+            color: inherit;
+            font: inherit;
+            border-top: 0;
+            border-right: 0;
+            border-bottom: 0;
         }
         .nav-item:hover {
             border-left-color: #c084fc;
@@ -57,63 +65,69 @@
 <body class="p-4 md:p-10">
     <div class="fixed top-0 left-0 w-full h-full -z-10 opacity-20" style="background: radial-gradient(circle at 50% 50%, #581c87 0%, transparent 70%);"></div>
 
-    <div class="max-w-6xl mx-auto">
-        <div class="flex justify-between items-center mb-10">
-            <a href="science_review.html" class="return-btn px-8 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-purple-400 flex items-center">
-                <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                HOME
-            </a>
+    <main class="max-w-6xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between md:items-center mb-10 gap-6">
+            <nav aria-label="網站導覽" class="flex flex-wrap items-center gap-3">
+                <a href="index.html" aria-label="回首頁" class="return-btn px-8 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-purple-400 flex items-center">
+                    <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    HOME
+                </a>
+                <a href="biology.html" class="orbitron text-xs tracking-[0.2em] text-purple-300 hover:text-white transition-colors">BIO</a>
+                <a href="chemistry.html" aria-current="page" class="orbitron text-xs tracking-[0.2em] text-white">CHEM</a>
+                <a href="physics.html" class="orbitron text-xs tracking-[0.2em] text-purple-300 hover:text-white transition-colors">PHYS</a>
+                <a href="earth.html" class="orbitron text-xs tracking-[0.2em] text-purple-300 hover:text-white transition-colors">GEO</a>
+            </nav>
             <div class="text-right">
                 <h1 class="orbitron text-3xl font-bold text-white tracking-tighter">CHEMISTRY <span class="text-purple-400">DATA</span></h1>
             </div>
-        </div>
+        </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div class="lg:col-span-1">
                 <div class="glass-panel p-6">
-                    <h3 class="orbitron text-lg font-bold text-purple-400 mb-6 flex items-center">
-                        <svg class="mr-2" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                    <h2 class="orbitron text-lg font-bold text-purple-400 mb-6 flex items-center">
+                        <svg class="mr-2" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
                         化學目錄
-                    </h3>
-                    <div class="nav-container">
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                    </h2>
+                    <nav class="nav-container" aria-label="化學章節">
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">物質的性質與組成</span>
-                        </div>
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                        </button>
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">原子結構與週期表</span>
-                        </div>
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                        </button>
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">化學鍵與分子結構</span>
-                        </div>
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                        </button>
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">化學反應計量</span>
-                        </div>
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                        </button>
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">酸鹼中和與氧化還原</span>
-                        </div>
-                        <div class="nav-item">
-                            <span class="status-dot"></span>
+                        </button>
+                        <button type="button" class="nav-item">
+                            <span class="status-dot" aria-hidden="true"></span>
                             <span class="font-medium text-lg">生活化學與永續發展</span>
-                        </div>
-                    </div>
+                        </button>
+                    </nav>
                 </div>
             </div>
 
             <div class="lg:col-span-2">
                 <div class="glass-panel p-8 h-full min-h-[500px] flex flex-col justify-center items-center text-center">
                     <div class="mb-6 opacity-20">
-                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="0.5"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="0.5" aria-hidden="true"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
                     </div>
                     <h2 class="orbitron text-2xl font-bold text-white mb-2">請選擇化學章節</h2>
-                    <p class="text-purple-600 max-w-md">選擇左側章節以進入深入複習模組。</p>
+                    <p class="text-purple-300 max-w-md">選擇左側章節以進入深入複習模組。</p>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>
