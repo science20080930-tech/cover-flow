@@ -1,200 +1,173 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>自然科學測總複習</title>
-	<style>
-		:root {
-			--bg: #0b1220;
-			--card: rgba(255, 255, 255, 0.06);
-			--text: #e8eefc;
-			--muted: rgba(232, 238, 252, 0.72);
-			--line: rgba(255, 255, 255, 0.12);
-			--accent: #7aa2ff;
-		}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Core - 學測自然科學總複習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap');
 
-		* { box-sizing: border-box; }
-		body {
-			margin: 0;
-			font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-			background: radial-gradient(1200px 700px at 20% 10%, rgba(122, 162, 255, 0.22), transparent 55%),
-				radial-gradient(900px 600px at 80% 30%, rgba(139, 92, 246, 0.18), transparent 50%),
-				var(--bg);
-			color: var(--text);
-			min-height: 100vh;
-		}
-		a { color: inherit; text-decoration: none; }
-		a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        :root {
+            --neon-blue: #00f3ff;
+            --bg-dark: #060b28;
+        }
 
-		.header {
-			position: sticky;
-			top: 0;
-			z-index: 10;
-			backdrop-filter: blur(12px);
-			background: rgba(11, 18, 32, 0.72);
-			border-bottom: 1px solid var(--line);
-		}
-		.nav {
-			max-width: 980px;
-			margin: 0 auto;
-			padding: 14px 16px;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 12px;
-		}
-		.brand {
-			display: flex;
-			flex-direction: column;
-			gap: 2px;
-		}
-		.brand strong { font-size: 16px; letter-spacing: 0.2px; }
-		.brand span { font-size: 12px; color: var(--muted); }
-		.links { display: flex; flex-wrap: wrap; gap: 10px; }
-		.links a {
-			padding: 8px 10px;
-			border: 1px solid transparent;
-			border-radius: 10px;
-			color: var(--muted);
-		}
-		.links a:hover { border-color: var(--line); color: var(--text); }
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
 
-		.main {
-			max-width: 980px;
-			margin: 0 auto;
-			padding: 26px 16px 48px;
-		}
-		.hero {
-			display: grid;
-			grid-template-columns: 1.2fr 0.8fr;
-			gap: 16px;
-			align-items: stretch;
-		}
-		@media (max-width: 840px) {
-			.hero { grid-template-columns: 1fr; }
-		}
-		.card {
-			background: var(--card);
-			border: 1px solid var(--line);
-			border-radius: 16px;
-			padding: 18px;
-		}
-		.h1 {
-			margin: 0 0 10px;
-			font-size: 28px;
-			letter-spacing: 0.2px;
-		}
-		.lead {
-			margin: 0;
-			color: var(--muted);
-			line-height: 1.7;
-		}
-		.grid {
-			margin-top: 16px;
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 12px;
-		}
-		@media (max-width: 600px) {
-			.grid { grid-template-columns: 1fr; }
-		}
-		.tile {
-			display: flex;
-			flex-direction: column;
-			gap: 6px;
-			padding: 14px;
-			border-radius: 14px;
-			border: 1px solid var(--line);
-			background: rgba(255, 255, 255, 0.04);
-			transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-		}
-		.tile:hover {
-			transform: translateY(-2px);
-			border-color: rgba(122, 162, 255, 0.45);
-			background: rgba(122, 162, 255, 0.08);
-		}
-		.tile strong { font-size: 16px; }
-		.tile span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
 
-		.kv {
-			display: grid;
-			gap: 12px;
-		}
-		.kv .item { display: grid; gap: 4px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); }
-		.kv .item b { font-size: 13px; color: var(--muted); font-weight: 600; }
-		.kv .item div { font-size: 14px; line-height: 1.7; }
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; opacity: 0.5;
+        }
 
-		.footer {
-			max-width: 980px;
-			margin: 0 auto;
-			padding: 18px 16px 26px;
-			color: var(--muted);
-			border-top: 1px solid var(--line);
-		}
-	</style>
+        .science-btn {
+            position: relative;
+            background: rgba(16, 20, 50, 0.8);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .science-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+            border-color: #fff;
+        }
+
+        .scanline {
+            width: 100%; height: 2px;
+            background: rgba(0, 243, 255, 0.1);
+            position: absolute; top: 0; left: 0;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+        .page-transition { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
-	<header class="header">
-		<div class="nav">
-			<a class="brand" href="index.html">
-				<strong>自然科學測總複習</strong>
-				<span>生物・理化・地科</span>
-			</a>
-			<nav class="links" aria-label="主選單">
-				<a href="biology.html">生物</a>
-				<a href="chemistry.html">化學</a>
-				<a href="physics.html">物理</a>
-				<a href="earth.html">地科</a>
-			</nav>
-		</div>
-	</header>
+    <canvas id="particle-canvas"></canvas>
 
-	<main class="main">
-		<section class="hero">
-			<div class="card">
-				<h1 class="h1">把總複習做成可快速瀏覽的重點頁</h1>
-				<p class="lead">這是你的自然科學測總複習首頁雛型。先把各科頁面建好，接下來你可以把題型整理、重點筆記、常錯觀念、單元練習連結逐步補上。</p>
+    <div id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-6">
+        <header class="text-center mb-16 relative">
+            <h1 class="orbitron text-5xl md:text-7xl font-bold tracking-widest text-white mb-4">
+                SCIENCE <span class="text-cyan-400">CORE</span>
+            </h1>
+            <p class="text-cyan-200 tracking-[0.5em] uppercase text-xl md:text-2xl font-bold opacity-90">
+                學測自然科學總複習
+            </p>
+            <div class="h-1 w-48 bg-cyan-500 mx-auto mt-6 shadow-[0_0_15px_rgba(6,182,212,1)]"></div>
+        </header>
 
-				<div class="grid" aria-label="科目入口">
-					<a class="tile" href="biology.html">
-						<strong>生物</strong>
-						<span>細胞、遺傳、演化、人體與生態等重點整理。</span>
-					</a>
-					<a class="tile" href="chemistry.html">
-						<strong>化學</strong>
-						<span>原子結構、化學反應、酸鹼鹽、溶液與化學計量。</span>
-					</a>
-					<a class="tile" href="physics.html">
-						<strong>物理</strong>
-						<span>力與運動、能量、熱、波動、電與磁等觀念與常見題型。</span>
-					</a>
-					<a class="tile" href="earth.html">
-						<strong>地科</strong>
-						<span>天文、地質、氣象、海洋與環境議題。</span>
-					</a>
-				</div>
-			</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-6xl">
+            <!-- 生物 -->
+            <a href="biology.html" class="science-btn p-10 rounded-xl group">
+                <div class="scanline"></div>
+                <div class="mb-6 text-green-400 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.67 3.33-4.17 6-5.5s5.33-1.33 8 0c2.67 1.33 4.75 3.83 6 5.5"></path><circle cx="12" cy="8" r="5"></circle><path d="M12 13v9"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">生物</h2>
+                <span class="orbitron text-green-300 text-xs tracking-widest opacity-60">BIOLOGY</span>
+            </a>
 
-			<aside class="card kv" aria-label="使用方式">
-				<div class="item">
-					<b>建議結構</b>
-					<div>每科：單元總覽 → 公式/關鍵字 → 常錯觀念 → 經典題型。</div>
-				</div>
-				<div class="item">
-					<b>複習節奏</b>
-					<div>先快速看總覽，再做 1～2 題確認理解，最後補上筆記。</div>
-				</div>
-				<div class="item">
-					<b>下一步</b>
-					<div>如果你把「雛型內容」貼給我，我可以把每科做成分章節的目錄與可折疊重點。</div>
-				</div>
-			</aside>
-		</section>
-	</main>
+            <!-- 化學 -->
+            <a href="chemistry.html" class="science-btn p-10 rounded-xl group">
+                <div class="scanline"></div>
+                <div class="mb-6 text-purple-400 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">化學</h2>
+                <span class="orbitron text-purple-300 text-xs tracking-widest opacity-60">CHEMISTRY</span>
+            </a>
 
-	<footer class="footer">
-		<div>© 自然科學測總複習（雛型）</div>
-	</footer>
+            <!-- 物理 -->
+            <a href="physics.html" class="science-btn p-10 rounded-xl group">
+                <div class="scanline"></div>
+                <div class="mb-6 text-cyan-400 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">物理</h2>
+                <span class="orbitron text-cyan-300 text-xs tracking-widest opacity-60">PHYSICS</span>
+            </a>
+
+            <!-- 地科 -->
+            <a href="earth.html" class="science-btn p-10 rounded-xl group">
+                <div class="scanline"></div>
+                <div class="mb-6 text-yellow-400 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0"></path><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">地科</h2>
+                <span class="orbitron text-yellow-300 text-xs tracking-widest opacity-60">GEOSCIENCE</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 243, 255, 0.4)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        function init() {
+            particles = [];
+            const particleCount = Math.min(Math.floor(window.innerWidth / 10), 100);
+            for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.strokeStyle = `rgba(0, 243, 255, ${0.15 * (1 - dist/120)})`;
+                        ctx.lineWidth = 0.5; ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        init(); animate();
+    </script>
 </body>
 </html>

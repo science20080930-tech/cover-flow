@@ -1,95 +1,119 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>生物｜自然科學測總複習</title>
-	<style>
-		:root {
-			--bg: #0b1220;
-			--card: rgba(255, 255, 255, 0.06);
-			--text: #e8eefc;
-			--muted: rgba(232, 238, 252, 0.72);
-			--line: rgba(255, 255, 255, 0.12);
-			--accent: #7aa2ff;
-		}
-		* { box-sizing: border-box; }
-		body {
-			margin: 0;
-			font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-			background: radial-gradient(1200px 700px at 20% 10%, rgba(34, 197, 94, 0.16), transparent 55%), var(--bg);
-			color: var(--text);
-			min-height: 100vh;
-		}
-		a { color: inherit; text-decoration: none; }
-		a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-		.header {
-			position: sticky;
-			top: 0;
-			z-index: 10;
-			backdrop-filter: blur(12px);
-			background: rgba(11, 18, 32, 0.72);
-			border-bottom: 1px solid var(--line);
-		}
-		.nav {
-			max-width: 980px;
-			margin: 0 auto;
-			padding: 14px 16px;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 12px;
-		}
-		.brand { display: flex; flex-direction: column; gap: 2px; }
-		.brand strong { font-size: 16px; letter-spacing: 0.2px; }
-		.brand span { font-size: 12px; color: var(--muted); }
-		.links { display: flex; flex-wrap: wrap; gap: 10px; }
-		.links a { padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; color: var(--muted); }
-		.links a:hover { border-color: var(--line); color: var(--text); }
-		.links a[aria-current="page"] { border-color: rgba(34, 197, 94, 0.55); color: var(--text); }
-		.main { max-width: 980px; margin: 0 auto; padding: 26px 16px 48px; }
-		.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-		h1 { margin: 0 0 10px; font-size: 24px; }
-		p { margin: 0; color: var(--muted); line-height: 1.8; }
-		.list { margin-top: 14px; display: grid; gap: 10px; }
-		.item { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
-		.item b { display: block; margin-bottom: 4px; }
-		.footer { max-width: 980px; margin: 0 auto; padding: 18px 16px 26px; color: var(--muted); border-top: 1px solid var(--line); }
-	</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology - 生物複習目錄</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap');
+        body {
+            background-color: #060b28;
+            color: #e0e0e0;
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .glass-panel {
+            background: rgba(16, 20, 50, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.1);
+        }
+        .nav-item {
+            position: relative;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid transparent;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-item:hover {
+            border-left-color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            padding-left: 1.5rem;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+            margin-right: 10px;
+            box-shadow: 0 0 10px #4ade80;
+        }
+        .return-btn {
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            transition: all 0.3s;
+        }
+        .return-btn:hover {
+            background: rgba(74, 222, 128, 0.2);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+    </style>
 </head>
-<body>
-	<header class="header">
-		<div class="nav">
-			<a class="brand" href="index.html">
-				<strong>自然科學測總複習</strong>
-				<span>生物</span>
-			</a>
-			<nav class="links" aria-label="主選單">
-				<a href="biology.html" aria-current="page">生物</a>
-				<a href="chemistry.html">化學</a>
-				<a href="physics.html">物理</a>
-				<a href="earth.html">地科</a>
-			</nav>
-		</div>
-	</header>
+<body class="p-4 md:p-10">
+    <div class="fixed top-0 left-0 w-full h-full -z-10 opacity-20" style="background: radial-gradient(circle at 50% 50%, #064e3b 0%, transparent 70%);"></div>
 
-	<main class="main">
-		<section class="card">
-			<h1>生物｜總複習雛型</h1>
-			<p>先放一個「章節骨架」，你可以把每一項改成：重點條列、常見問法、必背名詞、題目連結。</p>
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <a href="science_review.html" class="return-btn px-8 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-green-400 flex items-center">
+                <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                HOME
+            </a>
+            <div class="text-right">
+                <h1 class="orbitron text-3xl font-bold text-white tracking-tighter">BIOLOGY <span class="text-green-400">DATA</span></h1>
+            </div>
+        </div>
 
-			<div class="list" aria-label="章節">
-				<div class="item"><b>1. 細胞與生命現象</b><span>細胞構造、物質運輸、能量轉換（呼吸/光合作用）。</span></div>
-				<div class="item"><b>2. 遺傳與變異</b><span>DNA/RNA、孟德爾、突變、基因表現。</span></div>
-				<div class="item"><b>3. 演化與分類</b><span>自然選擇、適應、親緣關係、分類概念。</span></div>
-				<div class="item"><b>4. 人體與恆定</b><span>循環、呼吸、消化、排泄、神經/內分泌、免疫。</span></div>
-				<div class="item"><b>5. 生態與環境</b><span>食物鏈/網、能量金字塔、族群與群集、物質循環。</span></div>
-			</div>
-		</section>
-	</main>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+                <div class="glass-panel p-6">
+                    <h3 class="orbitron text-lg font-bold text-green-400 mb-6 flex items-center">
+                        <svg class="mr-2" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                        生物目錄
+                    </h3>
+                    <div class="nav-container">
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">細胞的構造與能量</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">遺傳學與基因表現</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">演化與多樣性</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">動物生理調節</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">植物生理與生殖</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">生態學與環境保育</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-	<footer class="footer">
-		<div><a href="index.html">回首頁</a></div>
-	</footer>
+            <div class="lg:col-span-2">
+                <div class="glass-panel p-8 h-full min-h-[500px] flex flex-col justify-center items-center text-center">
+                    <div class="mb-6 opacity-20">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="0.5"><path d="M2 22c1.25-1.67 3.33-4.17 6-5.5s5.33-1.33 8 0c2.67 1.33 4.75 3.83 6 5.5"/><circle cx="12" cy="8" r="5"/><path d="M12 13v9"/></svg>
+                    </div>
+                    <h2 class="orbitron text-2xl font-bold text-white mb-2">請選擇生物章節</h2>
+                    <p class="text-green-600 max-w-md">選擇左側章節以進入深入複習模組。</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

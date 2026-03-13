@@ -1,95 +1,119 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>化學｜自然科學測總複習</title>
-	<style>
-		:root {
-			--bg: #0b1220;
-			--card: rgba(255, 255, 255, 0.06);
-			--text: #e8eefc;
-			--muted: rgba(232, 238, 252, 0.72);
-			--line: rgba(255, 255, 255, 0.12);
-			--accent: #7aa2ff;
-		}
-		* { box-sizing: border-box; }
-		body {
-			margin: 0;
-			font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-			background: radial-gradient(1200px 700px at 20% 10%, rgba(245, 158, 11, 0.16), transparent 55%), var(--bg);
-			color: var(--text);
-			min-height: 100vh;
-		}
-		a { color: inherit; text-decoration: none; }
-		a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-		.header {
-			position: sticky;
-			top: 0;
-			z-index: 10;
-			backdrop-filter: blur(12px);
-			background: rgba(11, 18, 32, 0.72);
-			border-bottom: 1px solid var(--line);
-		}
-		.nav {
-			max-width: 980px;
-			margin: 0 auto;
-			padding: 14px 16px;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 12px;
-		}
-		.brand { display: flex; flex-direction: column; gap: 2px; }
-		.brand strong { font-size: 16px; letter-spacing: 0.2px; }
-		.brand span { font-size: 12px; color: var(--muted); }
-		.links { display: flex; flex-wrap: wrap; gap: 10px; }
-		.links a { padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; color: var(--muted); }
-		.links a:hover { border-color: var(--line); color: var(--text); }
-		.links a[aria-current="page"] { border-color: rgba(245, 158, 11, 0.55); color: var(--text); }
-		.main { max-width: 980px; margin: 0 auto; padding: 26px 16px 48px; }
-		.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-		h1 { margin: 0 0 10px; font-size: 24px; }
-		p { margin: 0; color: var(--muted); line-height: 1.8; }
-		.list { margin-top: 14px; display: grid; gap: 10px; }
-		.item { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
-		.item b { display: block; margin-bottom: 4px; }
-		.footer { max-width: 980px; margin: 0 auto; padding: 18px 16px 26px; color: var(--muted); border-top: 1px solid var(--line); }
-	</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry - 化學複習目錄</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap');
+        body {
+            background-color: #060b28;
+            color: #e0e0e0;
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .glass-panel {
+            background: rgba(16, 20, 50, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.1);
+        }
+        .nav-item {
+            position: relative;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid transparent;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-item:hover {
+            border-left-color: #c084fc;
+            background: rgba(192, 132, 252, 0.1);
+            padding-left: 1.5rem;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #c084fc;
+            display: inline-block;
+            margin-right: 10px;
+            box-shadow: 0 0 10px #c084fc;
+        }
+        .return-btn {
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            transition: all 0.3s;
+        }
+        .return-btn:hover {
+            background: rgba(192, 132, 252, 0.2);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+        }
+    </style>
 </head>
-<body>
-	<header class="header">
-		<div class="nav">
-			<a class="brand" href="index.html">
-				<strong>自然科學測總複習</strong>
-				<span>化學</span>
-			</a>
-			<nav class="links" aria-label="主選單">
-				<a href="biology.html">生物</a>
-				<a href="chemistry.html" aria-current="page">化學</a>
-				<a href="physics.html">物理</a>
-				<a href="earth.html">地科</a>
-			</nav>
-		</div>
-	</header>
+<body class="p-4 md:p-10">
+    <div class="fixed top-0 left-0 w-full h-full -z-10 opacity-20" style="background: radial-gradient(circle at 50% 50%, #581c87 0%, transparent 70%);"></div>
 
-	<main class="main">
-		<section class="card">
-			<h1>化學｜總複習雛型</h1>
-			<p>先放骨架（之後可補上計算題步驟、常見陷阱、必背公式與題目）。</p>
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <a href="science_review.html" class="return-btn px-8 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-purple-400 flex items-center">
+                <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                HOME
+            </a>
+            <div class="text-right">
+                <h1 class="orbitron text-3xl font-bold text-white tracking-tighter">CHEMISTRY <span class="text-purple-400">DATA</span></h1>
+            </div>
+        </div>
 
-			<div class="list" aria-label="章節">
-				<div class="item"><b>1. 物質的組成與性質</b><span>元素/化合物/混合物、物理性質與化學性質。</span></div>
-				<div class="item"><b>2. 原子結構與週期表</b><span>質子/中子/電子、離子、週期律、金屬/非金屬。</span></div>
-				<div class="item"><b>3. 化學反應與計量</b><span>質量守恆、化學方程式、莫耳概念、濃度。</span></div>
-				<div class="item"><b>4. 酸鹼鹽與溶液</b><span>pH、指示劑、中和、溶解度、電解質。</span></div>
-				<div class="item"><b>5. 日常化學與應用</b><span>氧化還原、腐蝕、清潔用品、材料與環境。</span></div>
-			</div>
-		</section>
-	</main>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+                <div class="glass-panel p-6">
+                    <h3 class="orbitron text-lg font-bold text-purple-400 mb-6 flex items-center">
+                        <svg class="mr-2" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                        化學目錄
+                    </h3>
+                    <div class="nav-container">
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">物質的性質與組成</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">原子結構與週期表</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">化學鍵與分子結構</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">化學反應計量</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">酸鹼中和與氧化還原</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="status-dot"></span>
+                            <span class="font-medium text-lg">生活化學與永續發展</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-	<footer class="footer">
-		<div><a href="index.html">回首頁</a></div>
-	</footer>
+            <div class="lg:col-span-2">
+                <div class="glass-panel p-8 h-full min-h-[500px] flex flex-col justify-center items-center text-center">
+                    <div class="mb-6 opacity-20">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="0.5"><path d="M10 2v8L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 10V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+                    </div>
+                    <h2 class="orbitron text-2xl font-bold text-white mb-2">請選擇化學章節</h2>
+                    <p class="text-purple-600 max-w-md">選擇左側章節以進入深入複習模組。</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
