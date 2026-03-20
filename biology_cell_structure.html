@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生物｜細胞的構造與能量</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap');
+        body {
+            background-color: #060b28;
+            color: #e0e0e0;
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .glass-panel {
+            background: rgba(16, 20, 50, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.1);
+        }
+        .return-btn {
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            transition: all 0.3s;
+        }
+        .return-btn:hover {
+            background: rgba(74, 222, 128, 0.2);
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+        .chip {
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            background: rgba(74, 222, 128, 0.08);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+    <div class="fixed top-0 left-0 w-full h-full -z-10 opacity-20" style="background: radial-gradient(circle at 50% 50%, #064e3b 0%, transparent 70%);"></div>
+
+    <main class="max-w-6xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between md:items-center mb-10 gap-6">
+            <div class="flex flex-col gap-3">
+                <nav aria-label="網站導覽" class="flex flex-wrap items-center gap-3">
+                    <a href="index.html" aria-label="回首頁" class="return-btn px-8 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-green-400 flex items-center">
+                        <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        HOME
+                    </a>
+                    <a href="biology.html" class="orbitron text-xs tracking-[0.2em] text-green-300 hover:text-white transition-colors">BIO</a>
+                    <a href="chemistry.html" class="orbitron text-xs tracking-[0.2em] text-green-300 hover:text-white transition-colors">CHEM</a>
+                    <a href="physics.html" class="orbitron text-xs tracking-[0.2em] text-green-300 hover:text-white transition-colors">PHYS</a>
+                    <a href="earth.html" class="orbitron text-xs tracking-[0.2em] text-green-300 hover:text-white transition-colors">GEO</a>
+                </nav>
+
+                <nav aria-label="Breadcrumb">
+                    <ol class="flex flex-wrap items-center gap-2 text-xs">
+                        <li>
+                            <a href="biology.html" class="orbitron tracking-[0.2em] text-green-300 hover:text-white transition-colors">BIO</a>
+                        </li>
+                        <li aria-hidden="true" class="text-green-300/60">›</li>
+                        <li>
+                            <span aria-current="page" class="text-white">細胞的構造與能量</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="text-right">
+                <h1 class="orbitron text-3xl font-bold text-white tracking-tighter">生物｜細胞的構造與能量</h1>
+                <p class="text-green-300 text-sm mt-2">（雛型）等你貼上內容後，我可以把重點整理成分段筆記＋常見題型。</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <aside class="lg:col-span-1">
+                <div class="glass-panel p-6">
+                    <h2 class="orbitron text-lg font-bold text-green-400 mb-6 flex items-center">
+                        <svg class="mr-2" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                        快速索引（雛型）
+                    </h2>
+                    <div class="flex flex-col gap-3">
+                        <div class="chip rounded-xl px-4 py-3">
+                            <div class="orbitron text-xs tracking-[0.2em] text-green-300">01</div>
+                            <div class="font-medium">細胞器功能</div>
+                        </div>
+                        <div class="chip rounded-xl px-4 py-3">
+                            <div class="orbitron text-xs tracking-[0.2em] text-green-300">02</div>
+                            <div class="font-medium">細胞膜運輸</div>
+                        </div>
+                        <div class="chip rounded-xl px-4 py-3">
+                            <div class="orbitron text-xs tracking-[0.2em] text-green-300">03</div>
+                            <div class="font-medium">ATP／有氧呼吸／光合作用</div>
+                        </div>
+                        <div class="chip rounded-xl px-4 py-3">
+                            <div class="orbitron text-xs tracking-[0.2em] text-green-300">04</div>
+                            <div class="font-medium">常見題型</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <a href="biology.html" class="return-btn inline-flex items-center justify-center w-full px-6 py-2 rounded-full orbitron text-sm tracking-[0.2em] text-green-400">
+                            <svg class="mr-2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                            回生物目錄
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-2">
+                <div class="glass-panel p-8">
+                    <h2 class="orbitron text-2xl font-bold text-white mb-2">內容雛型</h2>
+                    <p class="text-green-300 mb-8">先把架構放好，等你貼內容我再幫你整理成適合考前複習的版面。</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <section class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(74, 222, 128, 0.18);">
+                            <h3 class="orbitron text-sm tracking-[0.2em] text-green-300 mb-3">細胞器功能</h3>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li>（待補）細胞核、粒線體、葉綠體、內質網、高基氏體、溶體等。</li>
+                                <li>（待補）各細胞器主要功能與常考比較。</li>
+                            </ul>
+                        </section>
+
+                        <section class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(74, 222, 128, 0.18);">
+                            <h3 class="orbitron text-sm tracking-[0.2em] text-green-300 mb-3">細胞膜運輸</h3>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li>（待補）擴散、滲透、促進擴散、主動運輸。</li>
+                                <li>（待補）胞吞、胞吐等大量運輸。</li>
+                            </ul>
+                        </section>
+
+                        <section class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(74, 222, 128, 0.18);">
+                            <h3 class="orbitron text-sm tracking-[0.2em] text-green-300 mb-3">ATP／有氧呼吸／光合作用</h3>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li>（待補）ATP 能量概念與細胞做功。</li>
+                                <li>（待補）呼吸作用與光合作用流程、場所與產物。</li>
+                                <li>（待補）常見對照表：呼吸 vs 光合。</li>
+                            </ul>
+                        </section>
+
+                        <section class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(74, 222, 128, 0.18);">
+                            <h3 class="orbitron text-sm tracking-[0.2em] text-green-300 mb-3">常見題型</h3>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li>（待補）圖表判讀：細胞器示意圖、物質濃度/滲透壓。</li>
+                                <li>（待補）呼吸/光合的反應式、場所、產物配對。</li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <div class="mt-8 p-6 rounded-2xl" style="background: rgba(74, 222, 128, 0.06); border: 1px solid rgba(74, 222, 128, 0.18);">
+                        <h3 class="orbitron text-sm tracking-[0.2em] text-green-300 mb-2">下一步</h3>
+                        <p class="text-sm leading-relaxed text-green-200">你把要貼上的內容丟給我後，我可以幫你：整理成重點條列、補上常錯觀念、再加一區「必背關鍵字」與「題型練習」。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
