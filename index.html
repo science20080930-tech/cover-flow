@@ -63,9 +63,9 @@
     </style>
 </head>
 <body>
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <canvas id="particle-canvas"></canvas>
 
-    <main id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-6">
+    <div id="home-page" class="page-transition min-h-screen flex flex-col items-center justify-center p-6">
         <header class="text-center mb-16 relative">
             <h1 class="orbitron text-5xl md:text-7xl font-bold tracking-widest text-white mb-4">
                 SCIENCE <span class="text-cyan-400">CORE</span>
@@ -81,7 +81,7 @@
             <a href="biology.html" class="science-btn p-10 rounded-xl group">
                 <div class="scanline"></div>
                 <div class="mb-6 text-green-400 group-hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.67 3.33-4.17 6-5.5s5.33-1.33 8 0c2.67 1.33 4.75 3.83 6 5.5"></path><circle cx="12" cy="8" r="5"></circle><path d="M12 13v9"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
                 </div>
                 <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">生物</h2>
                 <span class="orbitron text-green-300 text-xs tracking-widest opacity-60">BIOLOGY</span>
@@ -101,7 +101,7 @@
             <a href="physics.html" class="science-btn p-10 rounded-xl group">
                 <div class="scanline"></div>
                 <div class="mb-6 text-cyan-400 group-hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"></ellipse></svg>
                 </div>
                 <h2 class="text-3xl font-bold mb-2 tracking-tighter text-white">物理</h2>
                 <span class="orbitron text-cyan-300 text-xs tracking-widest opacity-60">PHYSICS</span>
@@ -117,7 +117,7 @@
                 <span class="orbitron text-yellow-300 text-xs tracking-widest opacity-60">GEOSCIENCE</span>
             </a>
         </div>
-    </main>
+    </div>
 
     <script>
         const canvas = document.getElementById('particle-canvas');
